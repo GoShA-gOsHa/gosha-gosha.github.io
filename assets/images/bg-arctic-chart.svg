@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" role="presentation" aria-hidden="true">
+  <defs>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8FC2DC" stop-opacity=".55"/>
+      <stop offset=".55" stop-color="#8FC2DC" stop-opacity=".30"/>
+      <stop offset="1" stop-color="#8FC2DC" stop-opacity=".14"/>
+    </linearGradient>
+    <g id="rose">
+      <circle r="118" fill="none" stroke="#2F6E96" stroke-opacity=".22" stroke-width="1.2"/>
+      <circle r="86"  fill="none" stroke="#2F6E96" stroke-opacity=".18" stroke-width="1"/>
+      <circle r="44"  fill="none" stroke="#2F6E96" stroke-opacity=".16" stroke-width="1"/>
+      <g stroke="#2F6E96" stroke-opacity=".20" stroke-width="1">
+        <path d="M0-132V132M-132 0H132"/>
+        <path d="M-93-93 93 93M93-93-93 93"/>
+      </g>
+      <path d="M0-132 22-22 132 0 22 22 0 132-22 22-132 0-22-22Z" fill="#C9A44B" fill-opacity=".16"/>
+    </g>
+  </defs>
+
+  <!-- параллели: дуги полярной проекции -->
+  <g fill="none" stroke="url(#fade)" stroke-width="1.4">
+    <path d="M-120 96C 260 -34 1340 -34 1720 96"/>
+    <path d="M-120 232C 260 102 1340 102 1720 232"/>
+    <path d="M-120 368C 260 238 1340 238 1720 368"/>
+    <path d="M-120 504C 260 374 1340 374 1720 504"/>
+    <path d="M-120 640C 260 510 1340 510 1720 640"/>
+    <path d="M-120 776C 260 646 1340 646 1720 776"/>
+    <path d="M-120 912C 260 782 1340 782 1720 912"/>
+  </g>
+
+  <!-- меридианы -->
+  <g fill="none" stroke="#8FC2DC" stroke-opacity=".22" stroke-width="1.1">
+    <path d="M120-40C 176 300 176 600 232 940"/>
+    <path d="M400-40C 424 300 424 600 448 940"/>
+    <path d="M680-40C 688 300 688 600 696 940"/>
+    <path d="M960-40C 952 300 952 600 944 940"/>
+    <path d="M1240-40C 1216 300 1216 600 1192 940"/>
+    <path d="M1520-40C 1464 300 1464 600 1408 940"/>
+  </g>
+
+  <!-- линия маршрута конвоя: Рейкьявик — Мурманск -->
+  <g fill="none" stroke="#123A5C" stroke-opacity=".16">
+    <path d="M210 612C 470 470 700 386 1010 300 1180 254 1290 236 1418 214"
+          stroke-width="2" stroke-dasharray="14 11" stroke-linecap="round"/>
+  </g>
+  <g fill="#123A5C" fill-opacity=".18">
+    <circle cx="210" cy="612" r="7"/>
+    <circle cx="1010" cy="300" r="5"/>
+    <circle cx="1418" cy="214" r="7"/>
+  </g>
+
+  <use href="#rose" x="1318" y="686"/>
+</svg>

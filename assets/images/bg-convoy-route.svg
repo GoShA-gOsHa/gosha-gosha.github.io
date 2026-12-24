@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1400" preserveAspectRatio="xMidYMid slice" role="presentation" aria-hidden="true">
+  <!-- Навигационная карта-подложка: Северная Атлантика и Баренцево море,
+       маршрут конвоя Рейкьявик → Мурманск/Архангельск. Правка Фонда №14. -->
+  <defs>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0"   stop-color="#DCE9F7" stop-opacity=".00"/>
+      <stop offset=".18" stop-color="#CFE1F4" stop-opacity=".55"/>
+      <stop offset=".82" stop-color="#CFE1F4" stop-opacity=".55"/>
+      <stop offset="1"   stop-color="#DCE9F7" stop-opacity=".00"/>
+    </linearGradient>
+    <g id="rose-r">
+      <circle r="120" fill="none" stroke="#2F6E96" stroke-opacity=".20" stroke-width="1.2"/>
+      <circle r="78"  fill="none" stroke="#2F6E96" stroke-opacity=".16" stroke-width="1"/>
+      <g stroke="#2F6E96" stroke-opacity=".18" stroke-width="1">
+        <path d="M0-140V140M-140 0H140"/>
+        <path d="M-99-99 99 99M99-99-99 99"/>
+      </g>
+      <path d="M0-140 22-30 0 26-22-30Z" fill="#85661A" fill-opacity=".28"/>
+      <path d="M0 140 22 30 0-26-22 30Z" fill="#2F6E96" fill-opacity=".16"/>
+    </g>
+  </defs>
+
+  <rect width="1600" height="1400" fill="url(#sea)"/>
+
+  <!-- Параллели и меридианы -->
+  <g stroke="#2F6E96" stroke-opacity=".13" stroke-width="1">
+    <path d="M0 140H1600M0 300H1600M0 460H1600M0 620H1600M0 780H1600M0 940H1600M0 1100H1600M0 1260H1600"/>
+    <path d="M160 0V1400M360 0V1400M560 0V1400M760 0V1400M960 0V1400M1160 0V1400M1360 0V1400"/>
+  </g>
+
+  <!-- Обобщённые береговые контуры: Гренландия, Исландия, Скандинавия, Кольский -->
+  <g fill="#9FBFD8" fill-opacity=".22" stroke="#2F6E96" stroke-opacity=".26" stroke-width="1.4">
+    <path d="M40 120 190 70 300 150 265 320 150 430 60 380 20 240Z"/>
+    <path d="M395 505 505 470 585 520 560 600 450 615 385 570Z"/>
+    <path d="M1075 250 1235 195 1400 265 1490 420 1420 560 1290 600 1180 520 1120 380Z"/>
+    <path d="M1180 690 1345 645 1520 700 1580 840 1470 950 1300 940 1195 830Z"/>
+  </g>
+
+  <!-- Маршрут конвоя -->
+  <path d="M470 560 C 650 470, 830 430, 1010 470 S 1250 620, 1330 745"
+        fill="none" stroke="#85661A" stroke-opacity=".55" stroke-width="3"
+        stroke-linecap="round" stroke-dasharray="14 11"/>
+  <path d="M470 560 C 650 470, 830 430, 1010 470 S 1250 620, 1330 745"
+        fill="none" stroke="#85661A" stroke-opacity=".16" stroke-width="11"
+        stroke-linecap="round"/>
+
+  <!-- Порты -->
+  <g fill="#85661A" fill-opacity=".62">
+    <circle cx="470" cy="560" r="8"/>
+    <circle cx="1010" cy="470" r="6"/>
+    <circle cx="1330" cy="745" r="8"/>
+  </g>
+  <g font-family="'PT Sans Narrow','Arial Narrow',sans-serif" font-size="23"
+     letter-spacing="3" fill="#6B5514" fill-opacity=".55" text-transform="uppercase">
+    <text x="470" y="605" text-anchor="middle">РЕЙКЬЯВИК</text>
+    <text x="1010" y="440" text-anchor="middle">МЕДВЕЖИЙ</text>
+    <text x="1330" y="790" text-anchor="middle">МУРМАНСК</text>
+  </g>
+
+  <!-- Силуэт судна на маршруте -->
+  <g transform="translate(905 447) rotate(9)" fill="#2F4B63" fill-opacity=".38">
+    <path d="M-46 8 H46 L36 22 H-36 Z"/>
+    <path d="M-24 8 V-6 H14 V8 Z"/>
+    <path d="M-6 -6 V-20 H4 V-6 Z"/>
+    <path d="M20 8 V-2 H30 V8 Z"/>
+  </g>
+
+  <use href="#rose-r" x="255" y="1075"/>
+  <use href="#rose-r" x="1345" y="255" transform="scale(.62) translate(825 155)"/>
+</svg>

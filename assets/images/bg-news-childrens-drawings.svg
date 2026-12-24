@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" role="presentation" aria-hidden="true">
+  <!-- Фон блока новостей: «картина, склеенная из детских рисунков» —
+       листы в клетку под разными углами, на каждом наивный военный
+       кораблик. Правка Фонда №16. -->
+  <defs>
+    <pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse">
+      <path d="M26 0H0V26" fill="none" stroke="#9FB6CC" stroke-opacity=".35" stroke-width="1"/>
+    </pattern>
+    <filter id="wobble">
+      <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="2" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+
+    <!-- Один детский кораблик: корпус, надстройка, труба, флаг, дым -->
+    <g id="kid-ship" filter="url(#wobble)">
+      <path d="M-92 34 L92 34 L66 74 L-66 74 Z" fill="#3E6E9E" stroke="#1E3D5C" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M-52 34 L-52 2 L34 2 L34 34 Z" fill="#E8E2D2" stroke="#1E3D5C" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M-16 2 L-16 -30 L2 -30 L2 2 Z" fill="#C0463C" stroke="#1E3D5C" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M46 34 L46 -46" stroke="#1E3D5C" stroke-width="5" stroke-linecap="round"/>
+      <path d="M46 -44 L92 -30 L46 -16 Z" fill="#C0463C" stroke="#1E3D5C" stroke-width="4" stroke-linejoin="round"/>
+      <circle cx="-34" cy="18" r="6" fill="#F2C744" stroke="#1E3D5C" stroke-width="3"/>
+      <circle cx="-8" cy="18" r="6" fill="#F2C744" stroke="#1E3D5C" stroke-width="3"/>
+      <circle cx="18" cy="18" r="6" fill="#F2C744" stroke="#1E3D5C" stroke-width="3"/>
+      <path d="M-7 -34 q10 -16 22 -6 q14 -10 20 8" fill="none" stroke="#8E9299" stroke-width="5" stroke-linecap="round"/>
+    </g>
+
+    <!-- Волны детской рукой -->
+    <g id="kid-waves" filter="url(#wobble)">
+      <path d="M-110 96 q22 -16 44 0 t44 0 t44 0 t44 0" fill="none" stroke="#3E6E9E" stroke-width="5" stroke-linecap="round"/>
+      <path d="M-110 122 q22 -16 44 0 t44 0 t44 0 t44 0" fill="none" stroke="#6E9CC4" stroke-width="5" stroke-linecap="round"/>
+    </g>
+
+    <!-- Солнце -->
+    <g id="kid-sun" filter="url(#wobble)">
+      <circle r="26" fill="#F2C744" stroke="#C89A16" stroke-width="4"/>
+      <g stroke="#C89A16" stroke-width="4" stroke-linecap="round">
+        <path d="M0-44V-36M0 36V44M-44 0H-36M36 0H44M-31-31 -26-26M26 26 31 31M31-31 26-26M-26 26-31 31"/>
+      </g>
+    </g>
+
+    <!-- Лист в клетку со скотчем по углам -->
+    <g id="sheet">
+      <rect x="-190" y="-140" width="380" height="280" fill="#FBF8F0" stroke="#D7CDB8" stroke-width="2"/>
+      <rect x="-190" y="-140" width="380" height="280" fill="url(#grid)"/>
+      <rect x="-212" y="-152" width="60" height="22" fill="#D8CBA4" fill-opacity=".75" transform="rotate(-28 -182 -141)"/>
+      <rect x="152" y="130" width="60" height="22" fill="#D8CBA4" fill-opacity=".75" transform="rotate(-28 182 141)"/>
+    </g>
+  </defs>
+
+  <rect width="1600" height="1000" fill="#EEF4FB"/>
+
+  <g opacity=".85">
+    <g transform="translate(230 250) rotate(-6)">
+      <use href="#sheet"/><use href="#kid-sun" x="118" y="-92"/>
+      <use href="#kid-ship" y="-10" transform="scale(.86)"/><use href="#kid-waves" y="-6" transform="scale(.86)"/>
+    </g>
+    <g transform="translate(690 190) rotate(4)">
+      <use href="#sheet"/><use href="#kid-sun" x="-120" y="-90"/>
+      <use href="#kid-ship" y="-14" transform="scale(.8)"/><use href="#kid-waves" y="-10" transform="scale(.8)"/>
+    </g>
+    <g transform="translate(1150 268) rotate(-3)">
+      <use href="#sheet"/><use href="#kid-sun" x="122" y="-88"/>
+      <use href="#kid-ship" y="-10" transform="scale(.84)"/><use href="#kid-waves" y="-6" transform="scale(.84)"/>
+    </g>
+    <g transform="translate(430 690) rotate(5)">
+      <use href="#sheet"/><use href="#kid-sun" x="-124" y="-86"/>
+      <use href="#kid-ship" y="-12" transform="scale(.82)"/><use href="#kid-waves" y="-8" transform="scale(.82)"/>
+    </g>
+    <g transform="translate(940 740) rotate(-5)">
+      <use href="#sheet"/><use href="#kid-sun" x="120" y="-90"/>
+      <use href="#kid-ship" y="-10" transform="scale(.86)"/><use href="#kid-waves" y="-6" transform="scale(.86)"/>
+    </g>
+    <g transform="translate(1390 660) rotate(7)">
+      <use href="#sheet"/><use href="#kid-sun" x="-118" y="-92"/>
+      <use href="#kid-ship" y="-14" transform="scale(.8)"/><use href="#kid-waves" y="-10" transform="scale(.8)"/>
+    </g>
+  </g>
+</svg>

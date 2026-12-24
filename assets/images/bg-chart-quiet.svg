@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1400" preserveAspectRatio="xMidYMid slice" role="presentation" aria-hidden="true">
+  <!-- v6.53. Сдержанная картографическая подложка вместо «детской» карты
+       (правка Фонда, октябрь 2026). Только тонкая координатная сетка,
+       линейная роза ветров и пунктир курса — без береговых силуэтов,
+       судов, подписей и заливных ромбов. Контраст намеренно минимальный:
+       фон должен читаться как фактура бумаги, а не как иллюстрация. -->
+  <defs>
+    <linearGradient id="wash" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0"   stop-color="#F6F9FC" stop-opacity="0"/>
+      <stop offset=".2"  stop-color="#EEF4FA" stop-opacity=".5"/>
+      <stop offset=".8"  stop-color="#EEF4FA" stop-opacity=".5"/>
+      <stop offset="1"   stop-color="#F6F9FC" stop-opacity="0"/>
+    </linearGradient>
+    <g id="rose-line" fill="none" stroke="#35608A">
+      <circle r="118" stroke-opacity=".10" stroke-width="1"/>
+      <circle r="100" stroke-opacity=".07" stroke-width=".8"/>
+      <circle r="12"  stroke-opacity=".12" stroke-width="1"/>
+      <g stroke-opacity=".11" stroke-width="1">
+        <path d="M0-118V-24M0 24V118M-118 0H-24M24 0H118"/>
+      </g>
+      <g stroke-opacity=".07" stroke-width=".8">
+        <path d="M-83-83-17-17M17 17 83 83M83-83 17-17M-17 17-83 83"/>
+      </g>
+    </g>
+  </defs>
+
+  <rect width="1600" height="1400" fill="url(#wash)"/>
+
+  <!-- Параллели и меридианы — едва заметные -->
+  <g stroke="#35608A" stroke-opacity=".055" stroke-width="1">
+    <path d="M0 150H1600M0 330H1600M0 510H1600M0 690H1600M0 870H1600M0 1050H1600M0 1230H1600"/>
+    <path d="M190 0V1400M410 0V1400M630 0V1400M850 0V1400M1070 0V1400M1290 0V1400M1510 0V1400"/>
+  </g>
+
+  <!-- Пунктир курса — одна спокойная дуга -->
+  <path d="M120 1120 C 460 930, 900 800, 1480 300"
+        fill="none" stroke="#7A6230" stroke-opacity=".12" stroke-width="1.6"
+        stroke-linecap="round" stroke-dasharray="2 14"/>
+
+  <use href="#rose-line" x="1335" y="285"/>
+  <use href="#rose-line" x="235" y="1130" transform="scale(.999)" opacity=".7"/>
+</svg>

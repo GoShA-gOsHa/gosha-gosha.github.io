@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" preserveAspectRatio="none" role="presentation" aria-hidden="true">
+  <!-- Маска обгоревшего листа: прямоугольник с рваным краем.
+       Белое = видимая часть пергамента. Правка Фонда №10. -->
+  <defs>
+    <filter id="burn" x="-8%" y="-8%" width="116%" height="116%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.014 0.026"
+                    numOctaves="4" seed="11" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="34"
+                         xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+  <rect x="20" y="18" width="960" height="664" fill="#fff" filter="url(#burn)"/>
+</svg>
