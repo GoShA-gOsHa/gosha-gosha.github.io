@@ -35,7 +35,7 @@ a{color:var(--blue)}a:hover{color:var(--blue-h)}
 /* курсор: обычная стрелка, за ней мягкое пятно света (site.js, только для мыши) */
 button,label,summary,[role=button],select{cursor:pointer}
 /* два слоя: dodge высвечивает тёмный фон и фото, multiply теплит белый; текст под светом не бледнеет */
-.glow{position:fixed;left:0;top:0;width:280px;height:280px;margin:-140px 0 0 -140px;border-radius:50%;pointer-events:none;z-index:90;opacity:0;transition:opacity .35s ease,scale .35s ease;scale:.85}
+.glow{position:fixed;left:0;top:0;width:160px;height:160px;margin:-80px 0 0 -80px;border-radius:50%;pointer-events:none;z-index:90;opacity:0;transition:opacity .35s ease,scale .35s ease;scale:.85}
 .glow--dark{mix-blend-mode:color-dodge;background:radial-gradient(circle,rgb(150,118,62) 0%,rgb(96,75,38) 28%,rgb(38,29,14) 54%,#000 71%)}
 .glow--light{mix-blend-mode:multiply;background:radial-gradient(circle,rgb(255,228,172) 0%,rgb(255,239,205) 28%,rgb(255,250,239) 54%,#fff 71%)}
 .glow.is-on{opacity:1}
@@ -325,6 +325,20 @@ a:hover .ph-hover,a:focus-visible .ph-hover{filter:var(--ph-on,grayscale(0) sepi
 .contacts-list .tel{font-family:var(--head);font-weight:700;font-size:24px;text-decoration:none}
 .map-embed{border-radius:var(--radius);overflow:hidden;background:#E9EEF5;height:340px}
 .map-embed iframe{width:100%;height:100%;border:0}
+
+/* текст в шапке раздела не заходит под герб */
+@media (min-width:641px){
+  .page-head{--pe:114px}
+  .page-head h1,.page-head .orgs,.page-head .lead-serif,.page-head__meta{max-width:min(980px,calc(100vw - 2*var(--pad) - var(--pe) - 24px))}
+  .page-head .lead-serif{max-width:min(640px,calc(100vw - 2*var(--pad) - var(--pe) - 24px))}
+}
+/* компьютер: крупные гербы */
+@media (min-width:1181px){.page-head{--pe:184px}.page-head .orgs{max-width:min(1100px,calc(100vw - 2*var(--pad) - var(--pe) - 24px))}}
+@media (min-width:1181px){
+  .hero{--em:310px;--emgap:40px}
+  .hero__emblem{top:112px}
+  .page-head__emblem{width:184px;height:211px;bottom:28px}
+}
 
 /* адаптив */
 @media (max-width:1180px){
