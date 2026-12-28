@@ -121,4 +121,37 @@
       if (status) status.textContent = 'Открылось письмо в вашей почтовой программе. Приложите файлы и отправьте его.';
     });
   });
+
+  // Свет за курсором: только мышь, обычная стрелка остаётся
+  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    var glows = ['dark', 'light'].map(function (k) { var g = d.createElement('div'); g.className = 'glow glow--' + k; g.setAttribute('aria-hidden', 'true'); d.body.appendChild(g); return g; });
+    var on = false;
+    var each = function (c, v) { glows.forEach(function (g) { g.classList.toggle(c, v); }); };
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var tx = 0, ty = 0, gx = 0, gy = 0, raf = 0;
+    var step = function () {
+      var k = still.matches ? 1 : 0.22; gx += (tx - gx) * k; gy += (ty - gy) * k;
+      glows.forEach(function (g) { g.style.translate = gx.toFixed(1) + 'px ' + gy.toFixed(1) + 'px'; });
+      raf = Math.abs(tx - gx) + Math.abs(ty - gy) > 0.3 ? requestAnimationFrame(step) : 0;
+    };
+    d.addEventListener('pointermove', function (e) {
+      if (e.pointerType && e.pointerType !== 'mouse') return;
+      tx = e.clientX; ty = e.clientY;
+      if (!on) { on = true; gx = tx; gy = ty; each('is-on', true); }
+      each('is-link', !!(e.target.closest && e.target.closest('a,button,label,summary,select,[role=button]')));
+      if (!raf) raf = requestAnimationFrame(step);
+    }, { passive: true });
+    d.documentElement.addEventListener('mouseleave', function () { on = false; each('is-on', false); });
+  }
+
+  // Скопировать реквизиты
+  d.querySelectorAll('[data-copy]').forEach(function (b) {
+    var label = b.textContent;
+    b.addEventListener('click', function () {
+      var text = b.getAttribute('data-copy');
+      var ok = function () { b.textContent = b.getAttribute('data-done'); setTimeout(function () { b.textContent = label; }, 2000); };
+      var old = function () { var a = d.createElement('textarea'); a.value = text; a.style.position = 'fixed'; a.style.opacity = '0'; d.body.appendChild(a); a.select(); if (d.execCommand('copy')) ok(); a.remove(); };
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(ok, old); else old();
+    });
+  });
 })();
